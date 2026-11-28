@@ -1,0 +1,6 @@
+{
+  "name": "ShikshaPath",
+  "description": "A simple Indian competitive exam education app with batches, video-style lectures, study notes, daily quizzes, and synced library progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

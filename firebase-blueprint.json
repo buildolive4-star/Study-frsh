@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile and exam target preferences scoped to the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name."
+        },
+        "targetExam": {
+          "type": "string",
+          "enum": ["SSC & Railway", "UPSC / PCS", "Banking", "NEET / JEE", "State Exams"],
+          "description": "Selected competitive exam goal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was last updated."
+        }
+      },
+      "required": ["userId", "displayName", "targetExam", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Course enrollment with completed and bookmarked lesson IDs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the enrolled student."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Catalog course identifier matching document ID."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Bounded list of completed lesson IDs (max 50)."
+        },
+        "bookmarkedLessonIds": {
+          "type": "array",
+          "description": "Bounded list of bookmarked lesson IDs (max 50)."
+        },
+        "lastLessonId": {
+          "type": "string",
+          "description": "Optional identifier of the most recently viewed lesson."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when enrolled."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when progress was last updated."
+        }
+      },
+      "required": ["userId", "courseId", "completedLessonIds", "bookmarkedLessonIds", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal revision note authored by a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the note author."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short note headline (1-120 chars)."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject or exam tag (1-50 chars)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Revision note body (1-2000 chars)."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Optional related course identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when updated."
+        }
+      },
+      "required": ["userId", "title", "subject", "content", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed daily quiz or mock test attempt record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student."
+        },
+        "quizId": {
+          "type": "string",
+          "description": "Catalog quiz identifier."
+        },
+        "quizTitle": {
+          "type": "string",
+          "description": "Title of the completed quiz."
+        },
+        "category": {
+          "type": "string",
+          "description": "Exam subject category."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total number of questions in the quiz."
+        },
+        "accuracyPercent": {
+          "type": "integer",
+          "description": "Rounded score percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when submitted."
+        }
+      },
+      "required": ["userId", "quizId", "quizTitle", "category", "score", "totalQuestions", "accuracyPercent", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user student profile document."
+    },
+    "/users/{userId}/enrollments/{courseId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Per-user course enrollments and lesson completion/bookmark progress."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Per-user personal revision notes."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Per-user historical quiz score records."
+    }
+  }
+}
